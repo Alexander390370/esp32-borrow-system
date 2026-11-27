@@ -1,0 +1,27 @@
+# 构建产物
+build/
+.pio/
+.vscode/
+*.bin
+*.elf
+*.map
+*.o
+*.a
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 数据库（保留样例）
+*.db
+!*样例.db
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 依赖
+node_modules/

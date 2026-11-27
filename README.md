@@ -1,10 +1,23 @@
-# ESP32-C3 实训室设备借用管理系统
+﻿# ESP32-C3 实训室设备借用管理系统
 
-`ESP32-C3` `ESP-IDF v5.5.5` `RC522` `SPI OLED` `SQLite`
+> 基于 ESP32-C3 + RC522 RFID + SPI OLED 的实训室设备借用管理系统
+>
+> 刷卡借还 · 离线缓存 · WiFi 上传 · 网页看板
 
-基于 ESP32-C3 + RC522 RFID + SPI OLED 的实训室设备借用管理系统，支持刷卡借还、离线缓存、WiFi 上传与网页看板。
+<div align="center">
 
----
+### ![ESP32-C3](https://img.shields.io/badge/ESP32--C3_SuperMini-E7352C?style=flat-square&logo=espressif&logoColor=white) ![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v5.5.5-000000?style=flat-square&logo=espressif&logoColor=white)
+
+![RC522](https://img.shields.io/badge/RC522-RFID-4B8BBE?style=flat-square) ![SPI OLED](https://img.shields.io/badge/SSD1306-SPI_OLED-6C5CE7?style=flat-square) ![WiFi](https://img.shields.io/badge/WiFi-2.4GHz_Only-2ECC71?style=flat-square&logo=wifi&logoColor=white) ![NVS](https://img.shields.io/badge/NVS-Offline_Cache-E67E22?style=flat-square)
+
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white) ![MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
+[![Stars](https://img.shields.io/github/stars/Alexander390370/esp32-borrow-system?style=social)](https://github.com/Alexander390370/esp32-borrow-system/stargazers)
+[![Forks](https://img.shields.io/github/forks/Alexander390370/esp32-borrow-system?style=social)](https://github.com/Alexander390370/esp32-borrow-system/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/Alexander390370/esp32-borrow-system?color=blue&style=flat-square)](https://github.com/Alexander390370/esp32-borrow-system/commits)
+[![Repo Size](https://img.shields.io/github/repo-size/Alexander390370/esp32-borrow-system?style=flat-square)](https://github.com/Alexander390370/esp32-borrow-system)
+
+</div>
 
 ## 功能特性
 
@@ -49,12 +62,12 @@
 ## 快速开始
 
 ```bash
-# 1. 接线（见 docs/操作手册.md）
+# 1. 接线（见 03_文档/操作手册.md）
 # 2. 编译烧录
 pio run -t upload --upload-port COMx
 
 # 3. 启动服务端
-cd server
+cd 02_服务端
 python server.py
 
 # 4. 浏览器打开
@@ -80,16 +93,16 @@ python server.py
 ## 项目结构
 
 ```
-├── firmware/            ESP-IDF 工程
+├── 01_固件源码/            ESP-IDF 工程
 │   ├── main/
 │   │   ├── main.c       主程序（状态机 + 业务）
 │   │   ├── rc522.c/h    RC522 驱动（自研）
 │   │   └── oled.c/h     OLED 驱动（自研，含 8x8 字体）
 │   ├── partitions.csv
 │   └── sdkconfig.defaults
-├── server/
+├── 02_服务端/
 │   └── server.py        PC 服务端（网页 + API + SQLite）
-├── docs/
+├── 03_文档/
 │   ├── 操作手册.md
 │   ├── 技术文档.md
 │   └── 快速开始.txt
@@ -102,7 +115,7 @@ python server.py
 
 - **WiFi 必须 2.4GHz**（ESP32-C3 不支持 5GHz）
 - 服务器地址填电脑的局域网 IP，换网络需要重新配置
-- 首次使用请先阅读 `docs/` 下的详细文档
+- 首次使用请先阅读 `03_文档/` 下的详细文档
 
 ---
 
